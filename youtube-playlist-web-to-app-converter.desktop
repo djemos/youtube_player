@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YouTube Playlist Web to App Converter
+Comment=Convert YouTube playlist JSON URLs to compact video ID format
+Exec=python3 /usr/bin/convert_playlists_web_to_app.py
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Utility;
