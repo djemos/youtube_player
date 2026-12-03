@@ -1410,7 +1410,7 @@ class YouTubeInsidePlayer(Gtk.Window):
         about = Gtk.AboutDialog()
         about.set_transient_for(self) 
         about.set_program_name(_("YouTube Music & Video Player"))
-        about.set_version("6.0")
+        about.set_version("7.0")
         about.set_copyright("Copyright © 2026 Dimitris Tzemos <dijemos@gmail.com>")
         about.set_comments(_("An advanced, thread-safe embedded player for YouTube videos and music with standalone download support."))
         about.set_website("https://github.com/djemos/youtube_player")
