@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -49,7 +50,6 @@ class PlaylistExactUrlConverter(Gtk.Window):
 
         if response != Gtk.ResponseType.ACCEPT:
             input_dialog.destroy()
-            Gtk.main_quit()
             return
 
         source_path = input_dialog.get_filename()
@@ -74,7 +74,6 @@ class PlaylistExactUrlConverter(Gtk.Window):
 
         if response != Gtk.ResponseType.ACCEPT:
             output_dialog.destroy()
-            Gtk.main_quit()
             return
 
         target_path = output_dialog.get_filename()
@@ -152,7 +151,7 @@ class PlaylistExactUrlConverter(Gtk.Window):
         """Displays a clean native GTK popup message dialog."""
         dialog = Gtk.MessageDialog(
             parent=self,
-            flags=Gtk.DialogFlags.MODAL,
+            modal=True,
             message_type=message_type,
             buttons=Gtk.ButtonsType.OK,
             text=title
@@ -160,8 +159,6 @@ class PlaylistExactUrlConverter(Gtk.Window):
         dialog.format_secondary_text(text)
         dialog.run()
         dialog.destroy()
-        Gtk.main_quit()
 
 if __name__ == "__main__":
     app = PlaylistExactUrlConverter()
-    Gtk.main()
