@@ -493,7 +493,7 @@ class YouTubeInsidePlayer(Gtk.Window):
             if hasattr(self, 'bottom_box'):
                 self.bottom_box.show()
             
-            # ΕΠΑΝΑΦΟΡΑ ΤΟΥ STATUS BOX ΟΤΑΝ ΒΓΑΙΝΟΥΜΕ ΑΠΟ FULLSCREEN
+            # RESTORING THE STATUS BOX WHEN EXITING FULLSCREEN
             if hasattr(self, 'status_box'):
                 self.status_box.show()
         else:
@@ -510,7 +510,7 @@ class YouTubeInsidePlayer(Gtk.Window):
             if hasattr(self, 'bottom_box'):
                 self.bottom_box.hide()
             
-            # ΚΡΥΨΙΜΟ ΤΟΥ STATUS BOX ΜΑΖΙ ΜΕ ΤΑ MARGINS ΤΟΥ ΣΕ FULLSCREEN
+            # Hiding the status box along with its margins in fullscreen mode
             if hasattr(self, 'status_box'):
                 self.status_box.hide()
 
@@ -608,20 +608,20 @@ class YouTubeInsidePlayer(Gtk.Window):
         active_list_name = self.playlist_combo.get_active_text()
         
         if active_list_name and active_list_name in self.playlists:
-            # Φορτώνει τη λίστα με τα λεξικά (π.χ. [{'url': '...', 'title': '...'}])
+            # Loads the list of dictionaries (e.g., [{'url': '...', 'title': '...'}])
             self.current_playlist_videos = self.playlists[active_list_name]
             
             for idx, item in enumerate(self.current_playlist_videos):
-                # 1. Έλεγχος αν το item είναι dictionary (όπως η δομή της "μπελου")
+                # 1. Check if the item is a dictionary
                 if isinstance(item, dict) and "title" in item:
                     title_text = item["title"]
-                # 2. Fallback αν βρεθεί παλιό string μορφότυπο
+                # 2. Fallback if an old-style format string is encountered
                 elif isinstance(item, str):
                     title_text = item
                 else:
                     title_text = _("Unknown Track")
 
-                # Προσθήκη στην οθόνη του GTK TreeView (Αύξων αριθμός, Τίτλος τραγουδιού)
+                # Add to GTK TreeView screen (Serial Number, Song Title)
                 self.playlist_store.append([str(idx + 1), title_text])
         
         # Reconnect the signal that catches Drag and Drop
